@@ -1,0 +1,24 @@
+.banner-custom {
+  background: #f2f2f2;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.banner-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.banner-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: #111;
+  color: white;
+  border-radius: 30px;
+  transition: transform 0.3s;
+}
+
+.banner-btn:hover {
+  transform: translateY(-3px);
+}

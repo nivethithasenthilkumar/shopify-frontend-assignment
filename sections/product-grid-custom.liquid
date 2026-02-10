@@ -1,0 +1,80 @@
+<section class="product-grid-custom">
+  {% if section.settings.title != blank %}
+    <h2 class="product-grid-title">
+      {{ section.settings.title }}
+    </h2>
+  {% endif %}
+
+  <div class="product-grid">
+    {% assign has_products = false %}
+
+    {% for i in (1..6) %}
+      {% assign product_key = 'product_' | append: i %}
+      {% assign product = section.settings[product_key] %}
+
+      {% if product %}
+        {% assign has_products = true %}
+        <article class="product-card" data-handle="{{ product.handle }}">
+          
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 400 }}"
+              width="{{ product.featured_image.width }}"
+              height="{{ product.featured_image.height }}"
+              alt="{{ product.title | escape }}"
+              loading="lazy"
+              class="product-image"
+            >
+          {% endif %}
+
+          <h3 class="product-title">
+            {{ product.title }}
+          </h3>
+
+          <p class="product-price">
+            {{ product.price | money }}
+          </p>
+
+          <button
+            class="open-popup"
+            data-product-handle="{{ product.handle }}"
+            aria-label="View {{ product.title }}"
+          >
+            View
+          </button>
+        </article>
+      {% endif %}
+    {% endfor %}
+
+    {% unless has_products %}
+      <p class="product-grid-empty">
+        No products selected. Please choose products in the section settings.
+      </p>
+    {% endunless %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product Grid Custom",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Grid Title",
+      "default": "Our Products"
+    },
+    { "type": "product", "id": "product_1", "label": "Product 1" },
+    { "type": "product", "id": "product_2", "label": "Product 2" },
+    { "type": "product", "id": "product_3", "label": "Product 3" },
+    { "type": "product", "id": "product_4", "label": "Product 4" },
+    { "type": "product", "id": "product_5", "label": "Product 5" },
+    { "type": "product", "id": "product_6", "label": "Product 6" }
+  ],
+  "presets": [
+    {
+      "name": "Product Grid Custom"
+    }
+  ]
+}
+{% endschema %}
+
